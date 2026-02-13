@@ -12,30 +12,31 @@
             --bg-light: #fdfdfd;
             --white: #ffffff;
             --text-dark: #222;
-            --section-space: 100px;
+            --section-space: 120px;
         }
 
         /* --- 基本スタイル --- */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Noto Sans JP', sans-serif; line-height: 1.8; color: var(--text-dark); background-color: var(--bg-light); word-break: break-all; }
+        body { font-family: 'Noto Sans JP', sans-serif; line-height: 1.9; color: var(--text-dark); background-color: var(--bg-light); word-break: break-all; letter-spacing: 0.3px; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
         ul { list-style: none; }
         .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
         section { padding: var(--section-space) 0; }
 
         /* --- 見出し --- */
-        h2 { text-align: center; font-size: 2.2rem; font-weight: 900; margin-bottom: 50px; color: var(--main-blue); }
-        h2 span { font-size: 1rem; display: block; color: var(--accent-orange); margin-bottom: 8px; letter-spacing: 2px; }
+        h2 { text-align: center; font-size: 2.2rem; font-weight: 900; margin-bottom: 60px; color: var(--main-blue); position: relative; padding-bottom: 25px; }
+        h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-orange); margin: 20px auto 0; border-radius: 2px; }
+        h2 span { font-size: 1rem; display: block; color: var(--accent-orange); margin-bottom: 12px; letter-spacing: 3px; font-weight: 700; }
 
         /* --- ボタン(CTA) --- */
-        .btn-wrapper { text-align: center; margin: 30px 0; }
-        .micro-copy { font-size: 0.9rem; color: var(--accent-orange); font-weight: bold; margin-bottom: 8px; display: block; }
-        .btn { display: inline-block; padding: 20px 50px; border-radius: 50px; font-weight: 900; transition: 0.3s; box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2); cursor: pointer; border: none; }
+        .btn-wrapper { text-align: center; margin: 40px 0; padding: 20px 0; }
+        .micro-copy { font-size: 0.85rem; color: var(--accent-orange); font-weight: 700; margin-bottom: 12px; display: block; letter-spacing: 0.5px; }
+        .btn { display: inline-block; padding: 20px 50px; border-radius: 50px; font-weight: 900; transition: 0.35s ease; box-shadow: 0 10px 25px rgba(255, 140, 0, 0.25); cursor: pointer; border: none; }
         .btn-cta { background: var(--accent-orange); color: var(--white) !important; font-size: 1.3rem; }
-        .btn-cta:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(255, 140, 0, 0.4); }
+        .btn-cta:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(255, 140, 0, 0.5); }
 
         /* --- ヘッダー --- */
-        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); height: 80px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        header { background: rgba(80, 28, 19, 0.829); backdrop-filter: blur(10px); height: 80px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .header-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
         .logo { font-size: 1.3rem; font-weight: 900; color: var(--main-blue); border-left: 5px solid var(--accent-orange); padding-left: 12px; line-height: 1; }
         nav ul { display: flex; gap: 25px; font-weight: 700; font-size: 0.95rem; }
@@ -44,8 +45,8 @@
         /* --- ヒーローエリア --- */
         .hero { 
             position: relative;
-            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200') center/cover; 
-            padding: 160px 0; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200') center/cover; 
+            padding: 180px 0; 
             text-align: center; 
             color: var(--white);
             border-radius: 0 0 50px 50px;
@@ -53,64 +54,79 @@
         .hero h1 { 
             font-size: clamp(2.5rem, 8vw, 4.5rem); 
             font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 24px;
-            text-shadow: 2px 2px 20px rgba(0,0,0,0.8); 
+            line-height: 1.3;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 25px rgba(0,0,0,0.9); 
+            letter-spacing: 0.5px;
         }
         .hero p { 
-            font-size: 1.25rem; 
+            font-size: 1.35rem; 
             font-weight: 500;
-            max-width: 800px;
-            margin: 0 auto 40px;
-            text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
-            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            text-shadow: 1px 1px 15px rgba(0,0,0,0.9);
+            line-height: 2;
+            letter-spacing: 0.3px;
         }
 
         /* --- 特徴セクション --- */
-        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-        .feature-card { background: #fff; padding: 40px 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border: 1px solid #f0f0f0; }
-        .feature-card img { width: 80px; height: 80px; margin-bottom: 20px; }
-        .feature-card h3 { font-size: 1.5rem; color: var(--main-blue); margin-bottom: 15px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+        .feature-card { background: #fff; padding: 50px 40px; border-radius: 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); text-align: center; border: 1px solid #f0f0f0; transition: 0.35s ease; }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .feature-card img { width: 85px; height: 85px; margin-bottom: 25px; }
+        .feature-card h3 { font-size: 1.6rem; color: var(--main-blue); margin-bottom: 18px; font-weight: 900; }
+        .feature-card p { font-size: 0.95rem; line-height: 1.85; color: #555; }
 
         /* --- 中高生コース --- */
         .course-box { background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.08); border-top: 10px solid var(--accent-orange); }
         .course-content { padding: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; align-items: center; }
-        .course-text h3 { font-size: 2rem; color: var(--main-blue); margin-bottom: 20px; line-height: 1.4; }
-        .benefit-card { background: #f8fafd; padding: 35px; border-radius: 20px; border: 1px solid #e0e6ed; }
-        .benefit-card h4 { color: var(--accent-orange); margin-bottom: 20px; font-weight: 900; font-size: 1.1rem; border-bottom: 2px solid var(--accent-orange); display: inline-block; }
-        .benefit-list li { margin-bottom: 15px; font-weight: 700; display: flex; align-items: flex-start; }
-        .benefit-list li::before { content: "✅"; margin-right: 12px; font-size: 1.1rem; }
+        .course-text h3 { font-size: 2.2rem; color: var(--main-blue); margin-bottom: 25px; line-height: 1.5; font-weight: 900; }
+        .course-text p { font-size: 1rem; line-height: 1.9; margin-bottom: 15px; color: #333; }
+        .benefit-card { background: #f8fafd; padding: 40px; border-radius: 20px; border: 2px solid #e0e6ed; }
+        .benefit-card h4 { color: var(--accent-orange); margin-bottom: 25px; font-weight: 900; font-size: 1.2rem; border-bottom: 3px solid var(--accent-orange); display: inline-block; padding-bottom: 8px; }
+        .benefit-list li { margin-bottom: 18px; font-weight: 600; display: flex; align-items: flex-start; font-size: 0.95rem; }
+        .benefit-list li::before { content: "✓"; margin-right: 15px; font-size: 1.3rem; color: var(--accent-orange); font-weight: 900; }
+        .benefit-list strong { color: var(--main-blue); font-weight: 900; }
 
         /* --- 講師紹介 --- */
-        .teacher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .teacher-card { background: #fff; border-radius: 24px; padding: 40px; text-align: center; border: 1px solid #eee; transition: 0.3s; }
-        .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .teacher-img { width: 140px; height: 140px; background: #f0f0f0; border-radius: 50%; margin: 0 auto 20px; overflow: hidden; border: 4px solid var(--bg-light); }
+        .teacher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+        .teacher-card { background: #fff; border-radius: 24px; padding: 50px 40px; text-align: center; border: 1px solid #f0f0f0; transition: 0.35s ease; box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+        .teacher-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .teacher-img { width: 160px; height: 160px; background: linear-gradient(135deg, var(--main-blue), var(--accent-orange)); border-radius: 50%; margin: 0 auto 30px; overflow: hidden; border: 5px solid #f0f0f0; }
         .teacher-img img { width: 100%; height: 100%; object-fit: cover; }
-        .teacher-card h4 { font-size: 1.4rem; color: var(--main-blue); }
-        .teacher-card h4 span { font-size: 0.9rem; color: #666; display: block; font-weight: 400; margin-top: 5px; }
-        .teacher-msg { font-size: 0.95rem; font-style: italic; color: #555; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; line-height: 1.7; }
+        .teacher-card h4 { font-size: 1.5rem; color: var(--main-blue); font-weight: 900; margin-bottom: 8px; }
+        .teacher-card h4 span { font-size: 0.85rem; color: var(--accent-orange); display: block; font-weight: 700; margin-top: 6px; letter-spacing: 0.5px; }
+        .teacher-card p { font-size: 0.9rem; color: #666; margin-top: 15px; }
+        .teacher-msg { font-size: 0.95rem; font-style: italic; color: #555; margin-top: 25px; border-top: 2px solid #f0f0f0; padding-top: 25px; line-height: 1.85; }
 
         /* --- アクセス --- */
-        .access-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .access-info { padding: 50px; }
-        .access-info h3 { font-size: 1.8rem; color: var(--main-blue); margin-bottom: 20px; }
-        .map-area { background: #e5e5e5; min-height: 350px; display: flex; align-items: center; justify-content: center; color: #777; font-weight: bold; }
+        .access-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 35px rgba(0,0,0,0.08); }
+        .access-info { padding: 60px 50px; border-right: 1px solid #f0f0f0; }
+        .access-info h3 { font-size: 2rem; color: var(--main-blue); margin-bottom: 25px; font-weight: 900; }
+        .access-info p { font-size: 1rem; line-height: 1.9; color: #333; margin-bottom: 15px; }
+        .map-area { background: linear-gradient(135deg, #f0f4f8, #e8f0f8); min-height: 350px; display: flex; align-items: center; justify-content: center; color: var(--main-blue); font-weight: bold; font-size: 1.1rem; }
 
         /* --- フッター --- */
-        footer { background: var(--main-blue); color: var(--white); padding: 80px 0 40px; text-align: center; }
-        .footer-cta h2 { color: var(--white); font-size: 2.2rem; margin-bottom: 20px; }
-        .footer-cta h2::after { background: var(--white); }
+        footer { background: var(--main-blue); color: var(--white); padding: 100px 0 50px; text-align: center; }
+        .footer-cta h2 { color: var(--white); font-size: 2.4rem; margin-bottom: 30px; font-weight: 900; }
+        .footer-cta h2::after { display: none; }
+        footer p { font-size: 1.05rem; letter-spacing: 0.3px; }
 
         /* --- スマホ調整 --- */
         @media (max-width: 768px) {
             header { height: 70px; }
             nav { display: none; }
-            .hero { padding: 100px 0; border-radius: 0 0 30px 30px; }
-            .course-content { padding: 30px 20px; }
-            .access-info { padding: 30px 20px; }
-            section { padding: 60px 0; }
-            h2 { font-size: 1.8rem; }
+            .hero { padding: 120px 0; border-radius: 0 0 30px 30px; }
+            .hero h1 { margin-bottom: 20px; }
+            .hero p { font-size: 1.1rem; margin-bottom: 30px; }
+            .course-content { padding: 40px 20px; gap: 30px; }
+            .access-info { padding: 40px 25px; border-right: none; border-bottom: 1px solid #f0f0f0; }
+            .access-container { gap: 0; }
+            section { padding: 80px 0; }
+            h2 { font-size: 1.8rem; margin-bottom: 40px; }
+            .feature-card { padding: 35px 25px; }
+            .teacher-card { padding: 35px 25px; }
+            .benefit-card { padding: 30px 25px; }
         }
     </style>
 </head>
@@ -163,7 +179,7 @@
     </div>
 </section>
 
-<section id="curriculum" style="background: #f0f4f8;">
+<section id="curriculum" style="background: linear-gradient(180deg, #f0f4f8 0%, #e8f0f8 100%);">
     <div class="container">
         <h2><span>COURSE</span>中高生向けAIクリエイティブコース</h2>
         
@@ -183,7 +199,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="btn-wrapper" style="padding-bottom: 50px;">
+            <div class="btn-wrapper" style="padding: 50px 0;">
                 <span class="micro-copy">＼ 定員制につきお早めにお申し込みください ／</span>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta">中高生コースに無料で申し込む</a>
             </div>
@@ -216,16 +232,20 @@
     <div class="access-container">
         <div class="access-info">
             <h3>根木内会場</h3>
-            <p>千葉県松戸市根木内<br>（JR常磐線 北小金駅より徒歩約15分 / バス5分）</p>
-            <p style="margin-top:30px; font-weight: bold; border-left: 4px solid var(--accent-orange); padding-left: 15px;">
-                開校日：毎週土曜日 13:00 - 17:00
+            <p>千葉県松戸市根木内</p>
+            <p style="font-size: 0.95rem; margin-top: 12px;">（JR常磐線 北小金駅より徒歩約15分 / バス5分）</p>
+            <p style="margin-top: 35px; font-weight: 900; font-size: 1.1rem; color: var(--accent-orange); border-left: 5px solid var(--accent-orange); padding-left: 18px; line-height: 1.8;">
+                開校日：毎週土曜日<br>13:00 - 17:00
             </p>
-            <p style="font-size:0.85rem; color:#666; margin-top:20px;">
+            <p style="font-size: 0.85rem; color: #888; margin-top: 25px; line-height: 1.7;">
                 ※住宅街につき、詳細な住所はお申し込み確定後に個別にご案内いたします。
             </p>
         </div>
         <div class="map-area">
-            <p>Google Map プレビュー<br><span style="font-size: 0.8rem; font-weight: normal;">(参加確定後に詳細地点を共有)</span></p>
+            <div>
+                <p style="color: var(--main-blue); font-size: 1.2rem; font-weight: 900; margin-bottom: 10px;">Google Map プレビュー</p>
+                <p style="font-size: 0.8rem; font-weight: 600; color: var(--main-blue);">(参加確定後に詳細地点を共有)</p>
+            </div>
         </div>
     </div>
 </section>
@@ -233,9 +253,9 @@
 <footer class="footer-cta">
     <div class="container">
         <h2>今、この場所から未来を変えよう。</h2>
-        <p style="margin-bottom: 30px; opacity: 0.9;">まずは気軽な見学・体験からスタートしませんか？</p>
+        <p style="margin-bottom: 40px; opacity: 0.95; font-size: 1.1rem; letter-spacing: 0.3px;">まずは気軽な見学・体験からスタートしませんか？</p>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLScx3UfwFS-0VtcD8_Q0CoLN790ZIn0Rp-ecK3SR7M_QBfD4pA/viewform?usp=header" target="_blank" class="btn btn-cta">無料で参加申し込む</a>
-        <p style="margin-top:60px; font-size:0.8rem; opacity:0.6;">&copy; 2026 地域AIスクール @松戸市根木内</p>
+        <p style="margin-top: 70px; font-size: 0.8rem; opacity: 0.7; letter-spacing: 0.3px;">&copy; 2026 地域AIスクール @松戸市根木内</p>
     </div>
 </footer>
 
